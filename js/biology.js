@@ -403,244 +403,76 @@ export function findCrisprTarget(codingSeq) {
 export const CHAPTERS = [
   {
     id: 'supercoil',
-    num: '01',
-    short: 'Twist',
-    title: 'Torsion & 3D Plectonemic Supercoiling',
-    kicker: 'TOPOLOGY · ΔLk = ΔTw + Wr',
     durationSec: 16,
     camera: { yaw: 0.34, pitch: 0.14, dist: 21.8, targetY: 0.0 },
-    captions: [
-      { at: 0.0, text: 'Why does 2 m of DNA supercoil instead of tangling? Linking number ΔLk = ΔTw + Wr is conserved—past σ = ±0.035, twist saturates and buckles into 3D writhe.' },
-      { at: 0.38, text: 'Under-winding (σ < 0) stores mechanical tension that lowers the energy barrier for A=T promoters to pop open even at 37°C.' },
-      { at: 0.72, text: 'To read or copy a gene, Topoisomerase II must cut one duplex, pass the other through, and reseal excess writhe back to zero.' },
-    ],
+    captionAt: [0.0, 0.38, 0.72],
   },
   {
     id: 'melt',
-    num: '02',
-    short: 'Melt',
-    title: 'Thermal Breathing & PCR Denaturation',
-    kicker: 'THERMODYNAMICS · A=T VS G≡C STABILITY',
     durationSec: 14,
     camera: { yaw: 0.28, pitch: 0.12, dist: 22.0, targetY: 0.0 },
-    captions: [
-      { at: 0.0, text: 'Why do genes open at exact start sites? Count hydrogen bonds: A=T pairs hold by 2 H-bonds (~63°C), while G≡C pairs lock with 3 (~87°C).' },
-      { at: 0.38, text: 'In TATA · GC-Clamp, 73°C pops open a centered 14-bp A=T eye bubble while flanking 3-bond G≡C locks stay sealed.' },
-      { at: 0.72, text: 'Cooling after 94°C denaturation snaps complementary bases back together—firing cyan re-annealing flashes as H-bonds reform.' },
-    ],
+    captionAt: [0.0, 0.38, 0.72],
   },
   {
     id: 'replicate',
-    num: '03',
-    short: 'Copy',
-    title: 'Helicase & Polymerase Replication Fork',
-    kicker: 'SYNTHESIS · CRYO-EM X-RAY REPLISOME',
     durationSec: 14,
     camera: { yaw: 0.26, pitch: 0.15, dist: 22.6, targetY: 0.0 },
-    captions: [
-      { at: 0.0, text: 'Why can’t both DNA branches copy smoothly upward? Parental strands are antiparallel, yet DNA Polymerase can ONLY add bases 5′ → 3′.' },
-      { at: 0.36, text: 'The left Leading branch extends continuously 5′→3′, while the right Lagging branch must stitch backwards in 6-bp Okazaki loops.' },
-      { at: 0.72, text: 'As each Okazaki fragment reaches the previous cyan RNA primer, DNA Pol I swaps RNA for DNA and DNA Ligase seals the backbone nick.' },
-    ],
+    captionAt: [0.0, 0.36, 0.72],
   },
   {
     id: 'transcribe',
-    num: '04',
-    short: 'mRNA',
-    title: 'RNA Polymerase & Fluid mRNA Ribbon',
-    kicker: 'TRANSCRIPTION · CATALYTIC HYBRID CLEFT',
     durationSec: 14,
     camera: { yaw: -0.24, pitch: 0.12, dist: 22.4, targetY: -0.15 },
-    captions: [
-      { at: 0.0, text: 'RNA Polymerase II pries open a local 10-bp bubble that re-anneals automatically behind it—leaving the master DNA blueprint intact.' },
-      { at: 0.36, text: 'Inside the X-Ray cleft, an 8-bp DNA–RNA hybrid pairs Sky Cyan Uracil (U) to template Adenine (A) before peeling out the exit channel.' },
-      { at: 0.72, text: 'Every 3 letters along the emerging Verlet mRNA ribbon form one codon word heading out to the Ribosome.' },
-    ],
+    captionAt: [0.0, 0.36, 0.72],
   },
   {
     id: 'translate',
-    num: '05',
-    short: 'Fold',
-    title: 'Ribosome & α-Helical 3D Folding',
-    kicker: 'FOLDING · α-HELIX & OPTICAL TWEEZERS',
     durationSec: 16,
     camera: { yaw: 0.16, pitch: 0.13, dist: 20.6, targetY: 1.35 },
-    captions: [
-      { at: 0.0, text: 'Inside the 40S decoding cleft, L-shaped tRNAs test anticodon H-bonds (A → P → E) to translate 3-base codons into amino acids.' },
-      { at: 0.38, text: 'Backbone i → i+4 hydrogen bonds coil the emerging polypeptide into a right-handed α-helix—drag any sidechain with Optical Tweezers to test stability.' },
-      { at: 0.70, text: 'In Sickle-Cell (A20T), water-loving Glu7 (−) flips to oily Val7—water pushes exposed Val7 outward into a sticky surface patch (ΔG worsens).' },
-    ],
+    captionAt: [0.0, 0.38, 0.70],
   },
   {
     id: 'crispr',
-    num: '06',
-    short: 'CRISPR',
-    title: 'CRISPR-Cas9 R-Loop & HDR Surgery',
-    kicker: 'GENE EDITING · PAM LOCK & R-LOOP CLEAVAGE',
     durationSec: 22,
     camera: { yaw: -0.18, pitch: 0.12, dist: 21.6, targetY: 0.0 },
-    captions: [
-      { at: 0.0, text: 'How does SpCas9 find 1 target among billions of bases? It first checks for a 5′-NGG-3′ PAM before spending energy unzipping DNA.' },
-      { at: 0.34, text: 'Once the 14-nt sgRNA R-loop matches from the PAM seed upward, twin HNH and RuvC Mg²⁺ pockets snip both strands 3 bp upstream of PAM.' },
-      { at: 0.72, text: 'Supplying an emerald HDR donor template lets repair enzymes rewrite the broken locus—tap HDR Repair WT to cure the live gene!' },
-    ],
+    captionAt: [0.0, 0.34, 0.72],
   },
 ];
 
 /**
- * Three paced Story Editions:
- *   3m — Express (~3 min): brisk visual highlights (2–3 crisp beats per scene)
- *   5m — Guided  (~5 min): adds causal narrative bridges linking each concept to the next
- *   7m — Deep    (~7 min): adds intuitive "why it works" physics & biology insights
- */
-export const STORY_EDITIONS = {
-  '3m': { id: '3m', minutes: 3, durationScale: 1.79, maxLevel: 1 },
-  '5m': { id: '5m', minutes: 5, durationScale: 3.03, maxLevel: 2 },
-  '7m': { id: '7m', minutes: 7, durationScale: 4.26, maxLevel: 3 },
-};
-
-/**
- * 8-scene, 3-Act guided visual story arc (strictly 1 clear idea per scene):
+ * 8-scene, 3-Act guided visual story arc (copy lives exclusively in i18n.js):
  *   Act I   — The Blueprint (1. Code → 2. Pack → 3. Zipper)
  *   Act II  — The 1-Letter Bug (4. Copy + Slip! → 5. Message → 6. Fold)
  *   Act III — The Cure (7. CRISPR Surgery → 8. Ripple Cure)
  */
 export const STORY_SCENES = [
   {
-    act: 'ACT I',
     actIdx: 0,
-    shortLabel: 'Code',
-    title: '1. Meet DNA: The 4-Letter Code',
-    storyTokens: [
-      { cls: 'eq-amber', text: 'A–T' },
-      { cls: 'eq-sep', text: '·' },
-      { cls: 'eq-teal', text: 'G–C' },
-      { cls: 'eq-sep', text: '→' },
-      { cls: 'eq-cyan', text: '3 Letters = 1 Piece' },
-    ],
     chapterIdx: 0,
     preset: 'hemoglobin',
     mutated: false,
     straightIntro: true,
     durationSec: 10.0,
     spot: { startBp: 18, endBp: 20, strength: 0.78 },
-    beats: [
-      {
-        at: 0.0,
-        level: 1,
-        tag: 'THE CODE',
-        text: 'DNA is a twisted ladder of 4 letters (A–T, G–C). Every 3 letters spell 1 building block of a protein.',
-      },
-      {
-        at: 0.36,
-        level: 3,
-        tag: 'THIS GENE',
-        text: 'Right here, letters G-A-G at spot #20 spell healthy Glu—keeping your red blood cells smooth and round.',
-      },
-      {
-        at: 0.68,
-        level: 2,
-        tag: 'NOT JUST END-CAPS',
-        text: 'Most people picture aging as fraying end-caps (telomeres). Equally vital is the text inside: stress and slips threaten the code itself.',
-      },
-    ],
   },
   {
-    act: 'ACT I',
     actIdx: 0,
-    shortLabel: 'Pack',
-    title: '2. Packing 2 Meters Into One Cell',
-    storyTokens: [
-      { cls: 'eq-cyan', text: 'Twist' },
-      { cls: 'eq-sep', text: '→' },
-      { cls: 'eq-verm', text: '3D Loops' },
-      { cls: 'eq-sep', text: '·' },
-      { cls: 'eq-teal', text: 'Untangle' },
-    ],
     chapterIdx: 0,
     preset: 'hemoglobin',
     mutated: false,
     durationSec: 11.5,
     spot: { startBp: 13, endBp: 22, strength: 0.72 },
-    beats: [
-      {
-        at: 0.0,
-        level: 1,
-        tag: 'PACK',
-        text: 'Each cell packs 2 meters of DNA into a tiny nucleus by twisting it tightly into compact 3D coils.',
-      },
-      {
-        at: 0.22,
-        level: 3,
-        tag: 'WHY IT LOOPS',
-        text: 'Like over-twisting a rubber band, extra turns buckle sideways into dense coils—saving space while protecting the code.',
-      },
-      {
-        at: 0.44,
-        level: 1,
-        tag: 'TIER 1 · INNATE REPAIR',
-        text: 'Your body is already a 24/7 repair crew—DNA Ligase seals snapped rails, while Topo II clamps knots, snips a gate, and unwinds stress flat.',
-      },
-      {
-        at: 0.80,
-        level: 2,
-        tag: 'NEXT →',
-        text: 'Now that the strand lies untangled and flat, how does the cell know the exact spot to unzip a gene?',
-      },
-    ],
   },
   {
-    act: 'ACT I',
     actIdx: 0,
-    shortLabel: 'Zipper',
-    title: '3. Opening the Zipper at the Exact Spot',
-    storyTokens: [
-      { cls: 'eq-amber', text: 'A=T · 2 bonds' },
-      { cls: 'eq-sep', text: 'vs' },
-      { cls: 'eq-teal', text: 'G≡C · 3 bonds' },
-    ],
     chapterIdx: 1,
     preset: 'tata',
     mutated: false,
     durationSec: 11.5,
     spot: { startBp: 11, endBp: 24, strength: 0.85 },
-    beats: [
-      {
-        at: 0.0,
-        level: 1,
-        tag: 'WEAK SPOT',
-        text: 'A=T holds by 2 bonds; G≡C locks with 3—so gentle warmth pops the weaker A=T center open first.',
-      },
-      {
-        at: 0.28,
-        level: 3,
-        tag: 'BUILT-IN SIGN',
-        text: 'Cells place A=T-rich TATA landing strips before genes, acting like perforated tear lines for enzymes.',
-      },
-      {
-        at: 0.58,
-        level: 1,
-        tag: 'SNAP SHUT',
-        text: 'Cool it back down and matching letters flash cyan as their hydrogen bonds snap cleanly shut.',
-      },
-      {
-        at: 0.84,
-        level: 2,
-        tag: 'NEXT →',
-        text: 'Once DNA can unzip on command, cells copy the entire blueprint before dividing—until one tiny slip happens.',
-      },
-    ],
   },
   {
-    act: 'ACT II',
     actIdx: 1,
-    shortLabel: 'Slip',
-    title: '4. Copying DNA—and a 1-Letter Slip',
-    storyTokens: [
-      { cls: 'eq-verm', text: 'Copy 3B Letters' },
-      { cls: 'eq-sep', text: '→' },
-      { cls: 'eq-amber', text: 'Slip #20 (A→T)' },
-    ],
     chapterIdx: 2,
     preset: 'hemoglobin',
     mutated: false,
@@ -650,49 +482,9 @@ export const STORY_SCENES = [
     startP: 0.12,
     endP: 0.94,
     spotMode: 'copy',
-    beats: [
-      {
-        at: 0.0,
-        level: 1,
-        tag: 'ONE-WAY COPY',
-        text: 'Before dividing, cells copy both rails—smooth on the left, stitched backwards in short loops on the right.',
-      },
-      {
-        at: 0.24,
-        level: 3,
-        tag: 'ANTIPARALLEL',
-        text: 'Because the two rails point opposite ways and the copier only moves one way, the right side stitches in segments.',
-      },
-      {
-        at: 0.44,
-        level: 1,
-        tag: 'WATCH #20',
-        text: 'Watch letter #20 (glowing gold) as the copier speeds past—a single copying slip is about to happen...',
-      },
-      {
-        at: 0.72,
-        level: 1,
-        tag: '1-LETTER SLIP',
-        text: 'Slip! Blood-gene letter #20 flips from A to T (blazing orange)—locking a 1-letter typo into the copy!',
-      },
-      {
-        at: 0.87,
-        level: 2,
-        tag: 'NEXT →',
-        text: 'That single typo is now saved in DNA. Watch what happens when the cell reads this gene to make blood proteins.',
-      },
-    ],
   },
   {
-    act: 'ACT II',
     actIdx: 1,
-    shortLabel: 'Message',
-    title: '5. The Typo Enters the Message',
-    storyTokens: [
-      { cls: 'eq-amber', text: 'DNA #20 (T)' },
-      { cls: 'eq-sep', text: '→' },
-      { cls: 'eq-cyan', text: 'mRNA (GAG→GUG)' },
-    ],
     chapterIdx: 3,
     preset: 'hemoglobin',
     mutated: true,
@@ -700,43 +492,9 @@ export const STORY_SCENES = [
     startP: 0.14,
     endP: 0.90,
     spot: { startBp: 18, endBp: 20, strength: 0.94 },
-    beats: [
-      {
-        at: 0.0,
-        level: 1,
-        tag: 'MASTER VAULT',
-        text: 'Master DNA never leaves the vault—a reader enzyme copies the gene onto a sky-blue mRNA messenger ribbon.',
-      },
-      {
-        at: 0.25,
-        level: 3,
-        tag: 'SAFE COPY',
-        text: 'RNA Pol II pries open just 10 letters at a time, zipping master DNA safely shut right behind it.',
-      },
-      {
-        at: 0.51,
-        level: 1,
-        tag: 'TYPO COPIED',
-        text: 'It faithfully copies typo #20 onto mRNA—turning healthy 3-letter word GAG into mutant GUG.',
-      },
-      {
-        at: 0.80,
-        level: 2,
-        tag: 'NEXT →',
-        text: 'That flawed mRNA message now floats out to the cell’s protein factory, where 3-letter words become 3D shape.',
-      },
-    ],
   },
   {
-    act: 'ACT II',
     actIdx: 1,
-    shortLabel: 'Fold',
-    title: '6. One Word Warps a Protein',
-    storyTokens: [
-      { cls: 'eq-cyan', text: 'Water-loving Glu' },
-      { cls: 'eq-sep', text: '→' },
-      { cls: 'eq-verm', text: '⚠ Oily Sticky Val' },
-    ],
     chapterIdx: 4,
     preset: 'hemoglobin',
     mutated: true,
@@ -744,43 +502,9 @@ export const STORY_SCENES = [
     startP: 0.24,
     endP: 0.94,
     spot: { startBp: 18, endBp: 20, strength: 0.90 },
-    beats: [
-      {
-        at: 0.0,
-        level: 1,
-        tag: 'THE FACTORY',
-        text: 'Inside the Ribosome, carrier arms read 3 mRNA letters at a time and snap each building block into a 3D spiral.',
-      },
-      {
-        at: 0.25,
-        level: 3,
-        tag: 'WATER’S PUSH',
-        text: 'Cells are filled with water—water-loving blocks coat the outside while oily blocks try to hide from water.',
-      },
-      {
-        at: 0.48,
-        level: 1,
-        tag: 'STICKY PATCH',
-        text: 'Mutant GUG swaps water-loving Glu for oily Val—exposing the sticky patch that clumps sickle-cell red blood cells.',
-      },
-      {
-        at: 0.80,
-        level: 2,
-        tag: 'TIER 2 · RESILIENCE',
-        text: 'Sleep, exercise, and metabolic health power cleanup crews against everyday wear—but can’t erase a hardcoded DNA typo. That needs Tier 3 precision.',
-      },
-    ],
   },
   {
-    act: 'ACT III',
     actIdx: 2,
-    shortLabel: 'CRISPR',
-    title: '7. CRISPR Fixes the Master DNA',
-    storyTokens: [
-      { cls: 'eq-teal', text: 'Tier 3' },
-      { cls: 'eq-sep', text: '·' },
-      { cls: 'eq-violet', text: 'SpCas9 + sgRNA + HDR' },
-    ],
     chapterIdx: 5,
     preset: 'hemoglobin',
     mutated: true,
@@ -789,63 +513,9 @@ export const STORY_SCENES = [
     startP: 0.0,
     endP: 0.99,
     spot: { startBp: 10, endBp: 22, strength: 0.82 },
-    beats: [
-      {
-        at: 0.0,
-        level: 1,
-        tag: '1 · SCAN',
-        text: 'Step 1 of 4: Cas9 glides along the DNA scanning for a 3-letter TGG address tag right next to typo #20.',
-      },
-      {
-        at: 0.16,
-        level: 2,
-        tag: 'TIER 3 · PRECISION',
-        text: 'Because your own cells mistake a hardcoded typo like #20 for the original text, CRISPR brings 3 tools: a guide to find it, scissors to open it, and a healthy A patch.',
-      },
-      {
-        at: 0.24,
-        level: 1,
-        tag: '2 · MATCH',
-        text: 'Tag locked! The magenta RNA guide zips up base-by-base—each spark double-checks we’re locked onto typo #20.',
-      },
-      {
-        at: 0.41,
-        level: 3,
-        tag: 'SAFETY LOCK',
-        text: 'Two-factor DNA safety: Cas9 won’t unlock its twin blades until both the 3-letter TGG tag and all 14 guide bases match.',
-      },
-      {
-        at: 0.50,
-        level: 1,
-        tag: '3 · SNIP',
-        text: '100% verified—twin HNH & RuvC scissor blades converge to snip both DNA rails open right beside typo #20.',
-      },
-      {
-        at: 0.74,
-        level: 1,
-        tag: '4 · PASTE',
-        text: 'Now an emerald healthy A patch glides straight into the gap, rewrites typo #20 from T → A, and DNA Ligase welds both rails shut!',
-      },
-      {
-        at: 0.91,
-        level: 2,
-        tag: 'NEXT →',
-        text: 'DNA #20 is permanently restored to A—now watch that 1-letter cure ripple all the way down to the protein!',
-      },
-    ],
   },
   {
-    act: 'ACT III',
     actIdx: 2,
-    shortLabel: 'Cured',
-    title: '8. The Ripple Effect: Cured in 3D',
-    storyTokens: [
-      { cls: 'eq-teal', text: 'DNA A ✓' },
-      { cls: 'eq-sep', text: '→' },
-      { cls: 'eq-teal', text: 'mRNA GAG ✓' },
-      { cls: 'eq-sep', text: '→' },
-      { cls: 'eq-teal', text: 'Glu ✓' },
-    ],
     chapterIdx: 4,
     preset: 'hemoglobin',
     mutated: false,
@@ -853,25 +523,5 @@ export const STORY_SCENES = [
     startP: 0.68,
     endP: 0.96,
     spot: { startBp: 18, endBp: 20, strength: 0.82 },
-    beats: [
-      {
-        at: 0.0,
-        level: 1,
-        tag: 'RIPPLE CURE',
-        text: 'Fixed DNA spells healthy mRNA (GAG) again—the Ribosome snaps in water-loving Glu, and the sticky patch vanishes!',
-      },
-      {
-        at: 0.42,
-        level: 3,
-        tag: '3-TIER DEFENSE',
-        text: 'Everyday maintenance (Tier 1) + healthy habits (Tier 2) protect intact code; precision editing (Tier 3) fixes hardcoded typos—healing every future protein.',
-      },
-      {
-        at: 0.72,
-        level: 2,
-        tag: 'YOUR TURN',
-        text: 'Ready to experiment? Launch the Sandbox below to twist, heat, pluck, or mutate all 36 bases live in 3D.',
-      },
-    ],
   },
 ];

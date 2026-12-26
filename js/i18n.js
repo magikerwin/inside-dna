@@ -1,6 +1,6 @@
 /**
  * i18n.js — Bilingual localization (English default & Taiwanese Traditional Chinese 繁體中文)
- * for DNA-SIM v10: 3m/5m/7m Story Editions, Act interstitials, minimalist Lab sandbox,
+ * for DNA-SIM: 8-scene guided Story, Act interstitials, minimalist Lab sandbox,
  * 3D landmark pins, telemetry, and Deep-Dive engineering drawer.
  */
 
@@ -44,19 +44,6 @@ export const TRANSLATIONS = {
     labHeroTitle: 'DNA Sandbox',
     labHeroSub:
       'Twist, heat, pluck, or mutate 36 real bases. Watch 3D physics, folding, and CRISPR react live.',
-    storyPace: {
-      label: 'STORY',
-      editions: {
-        '3m': '3m',
-        '5m': '5m',
-        '7m': '7m',
-      },
-      titles: {
-        '3m': 'Express visual highlights (~3 min)',
-        '5m': 'Guided story with concept bridges (~5 min)',
-        '7m': 'Deep intuition & biophysics edition (~7 min)',
-      },
-    },
     actTitles: [
       'ACT I · THE BLUEPRINT',
       'ACT II · THE 1-LETTER BUG',
@@ -126,6 +113,8 @@ export const TRANSLATIONS = {
       label: 'Compare before and after repair',
       before: 'Before · Val7',
       after: 'After · Glu ✓',
+      beforeTag: 'BEFORE · VAL7',
+      beforeText: 'Before CRISPR: typo #20 (T) sends mutant GUG to the Ribosome, exposing the oily Val7 sticky patch.',
     },
     deck: {
       play: 'Play',
@@ -313,21 +302,13 @@ export const TRANSLATIONS = {
         beats: [
           {
             at: 0.0,
-            level: 1,
             tag: 'THE CODE',
             text: 'DNA is a twisted ladder of 4 letters (A–T, G–C). Every 3 letters spell 1 building block of a protein.',
           },
           {
-            at: 0.36,
-            level: 3,
+            at: 0.42,
             tag: 'THIS GENE',
             text: 'Right here, letters G-A-G at spot #20 spell healthy Glu, keeping your red blood cells smooth and round.',
-          },
-          {
-            at: 0.68,
-            level: 2,
-            tag: 'NOT JUST END-CAPS',
-            text: 'Most people picture aging as fraying end-caps (telomeres). Equally vital is the text inside: stress and slips threaten the code itself.',
           },
         ],
       },
@@ -346,27 +327,13 @@ export const TRANSLATIONS = {
         beats: [
           {
             at: 0.0,
-            level: 1,
             tag: 'PACK',
-            text: 'Each cell packs 2 meters of DNA into a tiny nucleus by twisting it tightly into compact 3D coils.',
-          },
-          {
-            at: 0.22,
-            level: 3,
-            tag: 'WHY IT LOOPS',
-            text: 'Like over-twisting a rubber band, extra turns buckle sideways into dense coils, saving space while protecting the code.',
+            text: 'Like an over-twisted rubber band, each cell twists 2 meters of DNA into compact 3D loops to fit inside one tiny nucleus.',
           },
           {
             at: 0.44,
-            level: 1,
             tag: 'TIER 1 · INNATE REPAIR',
             text: 'Your body is already a 24/7 repair crew: DNA Ligase seals snapped rails, while Topo II clamps knots, snips a gate, and unwinds stress flat.',
-          },
-          {
-            at: 0.80,
-            level: 2,
-            tag: 'NEXT →',
-            text: 'Now that the strand lies untangled and flat, how does the cell know the exact spot to unzip a gene?',
           },
         ],
       },
@@ -383,33 +350,18 @@ export const TRANSLATIONS = {
         beats: [
           {
             at: 0.0,
-            level: 1,
             tag: 'THE CLUE',
             text: 'Look at the rungs: A=T holds by 2 bonds in the middle, while G≡C locks with 3 at the ends.',
           },
           {
             at: 0.14,
-            level: 1,
             tag: 'WEAK SPOT',
-            text: 'Gentle warmth pops the weaker 2-bond A=T center open first, while 3-bond G≡C ends stay locked.',
-          },
-          {
-            at: 0.28,
-            level: 3,
-            tag: 'BUILT-IN SIGN',
-            text: 'Cells place A=T-rich TATA landing strips before genes, acting like perforated tear lines for enzymes.',
+            text: 'Cells plant A=T "tear lines" before genes: gentle warmth pops the 2-bond center open first, while 3-bond G≡C ends stay locked.',
           },
           {
             at: 0.58,
-            level: 1,
             tag: 'SNAP SHUT',
             text: 'Cool it back down and matching letters flash cyan as their hydrogen bonds snap cleanly shut.',
-          },
-          {
-            at: 0.84,
-            level: 2,
-            tag: 'NEXT →',
-            text: 'Once DNA can unzip on command, cells copy the entire blueprint before dividing, until one tiny slip happens.',
           },
         ],
       },
@@ -426,33 +378,18 @@ export const TRANSLATIONS = {
         beats: [
           {
             at: 0.0,
-            level: 1,
             tag: 'ONE-WAY COPY',
             text: 'Before dividing, cells copy both rails: smooth on the left, stitched backwards in short loops on the right.',
           },
           {
-            at: 0.24,
-            level: 3,
-            tag: 'ANTIPARALLEL',
-            text: 'Because the two rails point opposite ways and the copier only moves one way, the right side stitches in segments.',
-          },
-          {
             at: 0.44,
-            level: 1,
             tag: 'WATCH #20',
             text: 'Watch letter #20 (glowing gold) as the copier speeds past. A single copying slip is about to happen...',
           },
           {
             at: 0.72,
-            level: 1,
             tag: '1-LETTER SLIP',
             text: 'Slip! Blood-gene letter #20 flips from A to T (blazing orange), locking a 1-letter typo into the copy!',
-          },
-          {
-            at: 0.87,
-            level: 2,
-            tag: 'NEXT →',
-            text: 'That single typo is now saved in DNA. Watch what happens when the cell reads this gene to make blood proteins.',
           },
         ],
       },
@@ -469,27 +406,13 @@ export const TRANSLATIONS = {
         beats: [
           {
             at: 0.0,
-            level: 1,
             tag: 'MASTER VAULT',
-            text: 'Master DNA never leaves the vault. A reader enzyme copies the gene onto a sky-blue mRNA messenger ribbon.',
-          },
-          {
-            at: 0.25,
-            level: 3,
-            tag: 'SAFE COPY',
-            text: 'RNA Pol II pries open just 10 letters at a time, zipping master DNA safely shut right behind it.',
+            text: 'Master DNA never leaves the vault. A reader enzyme opens 10 letters at a time to copy the gene onto a sky-blue mRNA ribbon.',
           },
           {
             at: 0.51,
-            level: 1,
             tag: 'TYPO COPIED',
             text: 'It faithfully copies typo #20 onto mRNA, turning healthy 3-letter word GAG into mutant GUG.',
-          },
-          {
-            at: 0.80,
-            level: 2,
-            tag: 'NEXT →',
-            text: 'That flawed mRNA message now floats out to the cell’s protein factory, where 3-letter words become 3D shape.',
           },
         ],
       },
@@ -506,27 +429,13 @@ export const TRANSLATIONS = {
         beats: [
           {
             at: 0.0,
-            level: 1,
             tag: 'THE FACTORY',
             text: 'Inside the Ribosome, carrier arms read 3 mRNA letters at a time and snap each building block into a 3D spiral.',
           },
           {
-            at: 0.25,
-            level: 3,
-            tag: 'WATER’S PUSH',
-            text: 'Cells are filled with water. Water-loving blocks coat the outside while oily blocks try to hide from water.',
-          },
-          {
             at: 0.48,
-            level: 1,
             tag: 'STICKY PATCH',
             text: 'Mutant GUG swaps water-loving Glu for oily Val, exposing the sticky patch that clumps sickle-cell red blood cells.',
-          },
-          {
-            at: 0.80,
-            level: 2,
-            tag: 'TIER 2 · RESILIENCE',
-            text: 'Sleep, exercise, and metabolic health power cleanup crews against everyday wear, but cannot erase a hardcoded DNA typo. That needs Tier 3 precision.',
           },
         ],
       },
@@ -543,45 +452,23 @@ export const TRANSLATIONS = {
         beats: [
           {
             at: 0.0,
-            level: 1,
             tag: '1 · SCAN',
             text: 'Step 1 of 4: Cas9 glides along the DNA scanning for a 3-letter TGG address tag right next to typo #20.',
           },
           {
-            at: 0.16,
-            level: 2,
-            tag: 'TIER 3 · PRECISION',
-            text: 'Because your own cells mistake a hardcoded typo like #20 for the original text, CRISPR brings 3 tools: a guide to find it, scissors to open it, and a healthy A patch.',
-          },
-          {
             at: 0.24,
-            level: 1,
             tag: '2 · MATCH',
-            text: 'Tag locked! The magenta RNA guide zips up base-by-base. Each spark double-checks we are locked onto typo #20.',
-          },
-          {
-            at: 0.41,
-            level: 3,
-            tag: 'SAFETY LOCK',
-            text: 'Two-factor DNA safety: Cas9 won’t unlock its twin blades until both the 3-letter TGG tag and all 14 guide bases match.',
+            text: 'Tag locked! The magenta RNA guide zips up all 14 letters. Cas9 keeps its blades locked until every base matches typo #20.',
           },
           {
             at: 0.50,
-            level: 1,
             tag: '3 · SNIP',
             text: '100% verified. Twin HNH & RuvC scissor blades converge to snip both DNA rails open right beside typo #20.',
           },
           {
             at: 0.74,
-            level: 1,
             tag: '4 · PASTE',
             text: 'Now an emerald healthy A patch glides straight into the gap, rewrites typo #20 from T → A, and DNA Ligase welds both rails shut!',
-          },
-          {
-            at: 0.91,
-            level: 2,
-            tag: 'NEXT →',
-            text: 'DNA #20 is permanently restored to A. Now watch that 1-letter cure ripple all the way down to the protein!',
           },
         ],
       },
@@ -600,21 +487,8 @@ export const TRANSLATIONS = {
         beats: [
           {
             at: 0.0,
-            level: 1,
             tag: 'RIPPLE CURE',
             text: 'Fixed DNA spells healthy mRNA (GAG) again. The Ribosome snaps in water-loving Glu, and the sticky patch vanishes!',
-          },
-          {
-            at: 0.42,
-            level: 3,
-            tag: '3-TIER DEFENSE',
-            text: 'Everyday maintenance (Tier 1) + healthy habits (Tier 2) protect intact code. Precision editing (Tier 3) fixes hardcoded typos, healing every future protein.',
-          },
-          {
-            at: 0.72,
-            level: 2,
-            tag: 'YOUR TURN',
-            text: 'Ready to experiment? Launch the Sandbox below to twist, heat, pluck, or mutate all 36 bases live in 3D.',
           },
         ],
       },
@@ -668,19 +542,6 @@ export const TRANSLATIONS = {
     heroSub: '30 億字母中 1 個錯字就會讓蛋白變形。親眼看細胞防禦機制與 CRISPR 修復。',
     labHeroTitle: 'DNA 互動沙盒',
     labHeroSub: '親手調整扭力、溫度、撥動彈性波或改寫 36 個真實鹼基，即時觀察 3D 物理與 CRISPR 反應。',
-    storyPace: {
-      label: '故事版',
-      editions: {
-        '3m': '3分',
-        '5m': '5分',
-        '7m': '7分',
-      },
-      titles: {
-        '3m': '精華視覺版（約 3 分鐘）',
-        '5m': '完整串聯導覽版（約 5 分鐘）',
-        '7m': '深度直覺與原理版（約 7 分鐘）',
-      },
-    },
     actTitles: [
       '第一幕 · 認識生命藍圖',
       '第二幕 · 單一字母錯字',
@@ -750,6 +611,8 @@ export const TRANSLATIONS = {
       label: '切換比較修復前後蛋白',
       before: '修復前 · Val7',
       after: '修復後 · Glu ✓',
+      beforeTag: '修復前 · VAL7',
+      beforeText: '修復前：錯字 #20 (T) 讓核糖體讀到突變 GUG，外露出油性黏性 Val7 斑塊。',
     },
     deck: {
       play: '播放',
@@ -934,21 +797,13 @@ export const TRANSLATIONS = {
         beats: [
           {
             at: 0.0,
-            level: 1,
             tag: '生命密碼',
             text: 'DNA 是由 4 種字母（A–T、G–C）組成的螺旋梯，每 3 個字母就能拼出 1 塊蛋白質積木。',
           },
           {
-            at: 0.36,
-            level: 3,
+            at: 0.42,
             tag: '關鍵片段',
             text: '眼前第 20 號位置的 G-A-G 負責拼出健康 Glu，讓你的紅血球保持平滑柔軟。',
-          },
-          {
-            at: 0.68,
-            level: 2,
-            tag: '不只是端粒',
-            text: '大家常把老化想成染色體尾端（端粒）磨短，但同樣關鍵的是內文：物理應力與複製失誤隨時威脅著密碼本身。',
           },
         ],
       },
@@ -967,27 +822,13 @@ export const TRANSLATIONS = {
         beats: [
           {
             at: 0.0,
-            level: 1,
             tag: '緊密收納',
-            text: '細胞靠強力扭轉把兩公尺長 DNA 摺成緊密 3D 盤繞，才能收進微小細胞核。',
-          },
-          {
-            at: 0.22,
-            level: 3,
-            tag: '深入原理',
-            text: '就像扭緊橡皮筋，多餘扭力會轉成省空間的超螺旋盤繞，收納同時保護基因。',
+            text: '就像扭緊的橡皮筋，細胞把兩公尺長 DNA 扭成緊密 3D 盤繞，才能收進微小細胞核。',
           },
           {
             at: 0.44,
-            level: 1,
             tag: '第一道防線 · 天生自癒',
             text: '身體本來就是 24 小時維修工廠：連接酶隨時焊回斷裂骨架，解結酵素則夾住打結處開門釋壓、平滑接回。',
-          },
-          {
-            at: 0.80,
-            level: 2,
-            tag: '接下來 →',
-            text: '雙鏈鬆綁攤平後，細胞怎麼知道該從哪個精準位置拉開拉鍊、開始讀取基因？',
           },
         ],
       },
@@ -1004,33 +845,18 @@ export const TRANSLATIONS = {
         beats: [
           {
             at: 0.0,
-            level: 1,
             tag: '觀察線索',
             text: '仔細看階梯：中段 A=T 只有 2 條氫鍵，兩端 G≡C 則有 3 條氫鍵緊鎖。',
           },
           {
             at: 0.14,
-            level: 1,
             tag: '弱點拉鍊',
-            text: '微溫加熱時，較弱的 2 鍵 A=T 中段率先彈開，兩端 3 鍵 G≡C 依然鎖緊。',
-          },
-          {
-            at: 0.28,
-            level: 3,
-            tag: '深入原理',
-            text: '細胞在基因起點前刻意放上滿滿 A=T 的「TATA 標記」，宛如酵素專屬的易撕線。',
+            text: '細胞在基因起點前放上 A=T「易撕線」：微溫先彈開較弱的 2 鍵中段，兩端 3 鍵 G≡C 依然鎖緊。',
           },
           {
             at: 0.58,
-            level: 1,
             tag: '冷卻回扣',
             text: '降溫後，互補字母會閃出青光，讓氫鍵瞬間精準重新扣合。',
-          },
-          {
-            at: 0.84,
-            level: 2,
-            tag: '接下來 →',
-            text: '能隨時拉開後，細胞就能在分裂前複製整份藍圖，直到一次極罕見的失手發生。',
           },
         ],
       },
@@ -1047,33 +873,18 @@ export const TRANSLATIONS = {
         beats: [
           {
             at: 0.0,
-            level: 1,
             tag: '單向複製',
             text: '分裂前，細胞同步複製兩股：左側軌道一路順暢直抄，右側反向分段回縫。',
           },
           {
-            at: 0.24,
-            level: 3,
-            tag: '深入原理',
-            text: '兩股軌道方向相反，複製酵素卻只能單向前進，右側只好一小段一小段縫合。',
-          },
-          {
             at: 0.44,
-            level: 1,
             tag: '留意第 20 位',
             text: '盯緊正在經過的第 20 號字母（金光閃爍處），一個微小複製失誤即將發生⋯⋯',
           },
           {
             at: 0.72,
-            level: 1,
             tag: '錯字誕生',
             text: '失誤發生！血紅素第 20 號字母從 A 錯成 T（熾橘爆閃處），單一錯字正式鎖進複本！',
-          },
-          {
-            at: 0.87,
-            level: 2,
-            tag: '接下來 →',
-            text: '這個單一錯字從此被存進 DNA。看看細胞讀取這段基因製造蛋白時會發生什麼事。',
           },
         ],
       },
@@ -1090,27 +901,13 @@ export const TRANSLATIONS = {
         beats: [
           {
             at: 0.0,
-            level: 1,
             tag: '藍圖金庫',
-            text: 'DNA 總藍圖絕不離開細胞核，讀取酵素會先把基因抄成天藍色 mRNA 傳訊帶。',
-          },
-          {
-            at: 0.25,
-            level: 3,
-            tag: '深入原理',
-            text: 'RNA 聚合酶每次只局部撐開 10 個字母，讀過立刻拉回保護總藍圖。',
+            text: 'DNA 總藍圖絕不離開細胞核，讀取酵素每次只局部拉開 10 個字母，將基因抄上天藍色 mRNA 傳訊帶。',
           },
           {
             at: 0.51,
-            level: 1,
             tag: '抄入錯字',
             text: '酵素把第 20 號錯字原封不動抄上 mRNA，把正常詞 GAG 變成了突變詞 GUG。',
-          },
-          {
-            at: 0.80,
-            level: 2,
-            tag: '接下來 →',
-            text: '這條帶著錯字的傳訊帶接著飄往蛋白工廠，把每 3 個字母變成真實 3D 結構。',
           },
         ],
       },
@@ -1127,27 +924,13 @@ export const TRANSLATIONS = {
         beats: [
           {
             at: 0.0,
-            level: 1,
             tag: '蛋白工廠',
             text: '在核糖體裡，搬運臂每讀 3 個 mRNA 字母，就接上積木摺出 3D 螺旋蛋白。',
           },
           {
-            at: 0.25,
-            level: 3,
-            tag: '深入原理',
-            text: '細胞裡充滿水：親水積木喜歡朝外貼近水，油性積木卻會閃水、彼此黏成一團。',
-          },
-          {
             at: 0.48,
-            level: 1,
             tag: '黏性斑塊',
             text: '突變詞 GUG 把親水 Glu 換成油性 Val，外露成黏性斑塊，讓鐮刀型血紅素結塊。',
-          },
-          {
-            at: 0.80,
-            level: 2,
-            tag: '第二道防線 · 系統韌性',
-            text: '睡眠、運動與代謝健康能強化日常清運與自癒，但無法改寫寫死在藍圖裡的基因錯字。這時才輪到第三道防線出手。',
           },
         ],
       },
@@ -1164,45 +947,23 @@ export const TRANSLATIONS = {
         beats: [
           {
             at: 0.0,
-            level: 1,
             tag: '1 · 掃描',
             text: '第 1 步（共 4 步）：Cas9 先沿著 DNA 掃描，鎖定錯字 #20 旁的 3 字母 TGG 地址標籤。',
           },
           {
-            at: 0.16,
-            level: 2,
-            tag: '第三道防線 · 精準手術',
-            text: '因為細胞會把寫死的第 20 號錯字當成原本藍圖，CRISPR 帶著三件組介入：導引帶找地址、剪刀開缺口、模板寫回 A。',
-          },
-          {
             at: 0.24,
-            level: 1,
             tag: '2 · 逐字配對',
-            text: '鎖定標籤！洋紅 RNA 導引帶逐字拉鍊比對，每道火花都在二次確認 100% 對準錯字 #20。',
-          },
-          {
-            at: 0.41,
-            level: 3,
-            tag: '雙重安全鎖',
-            text: '唯有 3 字母 TGG 標籤與 14 個導引鹼基全數吻合，分子剪刀才會解鎖，避免誤剪健康基因。',
+            text: '鎖定標籤！洋紅 RNA 導引帶逐字核對 14 個鹼基，全部吻合後分子剪刀才會解鎖對準錯字 #20。',
           },
           {
             at: 0.50,
-            level: 1,
             tag: '3 · 雙股剪斷',
             text: '核對無誤！HNH 與 RuvC 雙剪刀從兩側合攏，在錯字 #20 旁俐落剪開雙股缺口。',
           },
           {
             at: 0.74,
-            level: 1,
             tag: '4 · 模板覆寫',
             text: '此時翠綠健康 A 補丁滑入切口，將錯字 #20 從 T 改寫成 A，再由連接酶將雙股無縫焊合！',
-          },
-          {
-            at: 0.91,
-            level: 2,
-            tag: '接下來 →',
-            text: '總藍圖第 20 號已永久修回 A，接著看這 1 個字母如何連鎖治癒 mRNA 與蛋白質！',
           },
         ],
       },
@@ -1221,21 +982,8 @@ export const TRANSLATIONS = {
         beats: [
           {
             at: 0.0,
-            level: 1,
             tag: '連鎖治癒',
             text: '修好的 DNA 重新拼出健康 mRNA（GAG），核糖體接回親水 Glu，黏性斑塊徹底消失！',
-          },
-          {
-            at: 0.42,
-            level: 3,
-            tag: '三層防禦全貌',
-            text: '細胞日夜自癒（第一層）加上健康習慣（第二層）守護完好藍圖；精準基因手術（第三層）修正寫死的錯字，從源頭治癒。',
-          },
-          {
-            at: 0.72,
-            level: 2,
-            tag: '換你動手',
-            text: '想親手試試看嗎？點下方開啟獨立沙盒，自由扭轉、加熱、撥動或改寫 36 個鹼基。',
           },
         ],
       },

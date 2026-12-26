@@ -3,7 +3,7 @@
 > Every cell packs 2 meters of DNA into a microscopic nucleus, defending that blueprint every second against snaps, copying slips, and age-related information loss.  
 > **Watch, pluck, stretch, and edit a real human blood gene live at 60 FPS in zero-dependency WebGL2.**
 >
-> 🚀 **[Play the Documentary](https://magikerwin.github.io/inside-dna/?v=29)** (`3m` · **[5m](https://magikerwin.github.io/inside-dna/?v=29&pace=5m)** · **[7m](https://magikerwin.github.io/inside-dna/?v=29&pace=7m)** · **[Autoplay](https://magikerwin.github.io/inside-dna/?v=29&autoplay=1)**) · 🧪 **[Open DNA Sandbox](https://magikerwin.github.io/inside-dna/lab.html?v=29)** · 🌐 **[繁體中文版](https://magikerwin.github.io/inside-dna/?v=29&lang=zh-TW)**
+> 🚀 **[Play the Documentary](https://magikerwin.github.io/inside-dna/?v=29)** · **[Autoplay](https://magikerwin.github.io/inside-dna/?v=29&autoplay=1)** · 🧪 **[Open DNA Sandbox](https://magikerwin.github.io/inside-dna/lab.html?v=29)** · 🌐 **[繁體中文版](https://magikerwin.github.io/inside-dna/?v=29&lang=zh-TW)**
 
 ![Inside DNA Playable Molecular Documentary](assets/web_demo.webp)
 
@@ -44,7 +44,7 @@ Aging is not just protective **telomere** end-caps wearing down. Inside the heli
 
 ![How cells defend DNA across three tiers](assets/diagram_three_tier_defense.png)
 
-### 8-Scene Guided Story (`index.html` · 3m / 5m / 7m Editions)
+### 8-Scene Guided Story (`index.html`)
 
 A persistent **`DNA #20 → mRNA → Protein` Live Chain Tracker** updates beneath the 3D stage at every beat, paired with 3 optional interactive hand-offs (with a 7 s auto-continue timer for passive viewing):
 

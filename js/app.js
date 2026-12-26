@@ -2,7 +2,7 @@
  * app.js — Interactive DNA-SIM / DNA-LAB v21 controller:
  *   - Shared zero-duplication engine powering both Pure Visual Story (index.html)
  *     and Standalone Minimalist DNA Sandbox (lab.html)
- *   - English default + Traditional Chinese toggle, 3m / 5m / 7m Story Editions
+ *   - English default + Traditional Chinese toggle, 8-scene guided Story
  *   - 8-scene 3-Act guided visual story with Persistent 3-Node Live Chain Tracker
  *     (DNA #20 -> mRNA -> Protein), phase-locked Topo II & smooth SVG elbow pointers
  *   - Procedural Web Audio soundscape (default ON) + haptics, depth parallax & macro follow
@@ -15,7 +15,6 @@ import {
   BASE_META,
   CHAPTERS,
   SEQUENCE_PRESETS,
-  STORY_EDITIONS,
   STORY_SCENES,
   analyzeMutations,
   translateCodingSequence,
@@ -26,6 +25,7 @@ import { MolecularSoundscape } from './soundscape.js?v=29';
 import { detectInitialLang, getLangDict, persistLang } from './i18n.js?v=29';
 
 const PAGE_ROLE = document.body.dataset.page === 'lab' ? 'lab' : 'story';
+const STORY_DURATION_SCALE = 1.8;
 const MIN_CAM_DIST = 7.2;
 const MAX_CAM_DIST = 32.0;
 
@@ -59,9 +59,8 @@ const gestureHint = document.getElementById('gesture-hint');
 const fpsLabel = document.getElementById('fps-readout');
 const modeLabel = document.getElementById('engine-readout');
 
-// Language & Story Edition controls
+// Language control
 const langToggleBtn = document.getElementById('lang-toggle-btn');
-const paceBtns = Array.from(document.querySelectorAll('[data-story-edition]'));
 
 // HUD elements + Persistent 3-Node Live Chain Tracker (Story mode)
 const hudKicker = document.getElementById('hud-kicker');
@@ -216,24 +215,8 @@ function clamp(v, lo, hi) {
   return v < lo ? lo : v > hi ? hi : v;
 }
 
-function detectInitialEdition() {
-  try {
-    const params = new URLSearchParams(window.location.search);
-    const q = (params.get('pace') || params.get('edition') || '').trim().toLowerCase();
-    if (q === '3m' || q === '3') return '3m';
-    if (q === '5m' || q === '5') return '5m';
-    if (q === '7m' || q === '7') return '7m';
-  } catch (_) {}
-  try {
-    const saved = window.localStorage.getItem('dna_sim_edition');
-    if (saved && STORY_EDITIONS[saved]) return saved;
-  } catch (_) {}
-  return '3m';
-}
-
 const state = {
   lang: detectInitialLang(),
-  storyEdition: detectInitialEdition(), // '3m' | '5m' | '7m'
   uiMode: 'story', // 'story' (calm guided default) | 'lab' (full biophysical cockpit)
   handoffsEnabled: true,
   autoPlayOnly: false,
@@ -337,39 +320,7 @@ function t() {
 
 function getActiveStoryBeats(sceneIdx) {
   const scLoc = t().storyScenes[sceneIdx];
-  const scBase = STORY_SCENES[sceneIdx];
-  const rawBeats = (scLoc && scLoc.beats) || (scBase && scBase.beats) || [];
-  const ed = STORY_EDITIONS[state.storyEdition] || STORY_EDITIONS['3m'];
-  const filtered = rawBeats.filter((b) => (b.level || 1) <= ed.maxLevel);
-  return filtered.length ? filtered : rawBeats;
-}
-
-function syncPaceButtons() {
-  const sp = t().storyPace;
-  if (sp) setTextById('pace-label', sp.label);
-  paceBtns.forEach((btn) => {
-    const id = btn.dataset.storyEdition;
-    const active = id === state.storyEdition;
-    btn.classList.toggle('is-active', active);
-    btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-    if (sp && sp.editions[id]) btn.textContent = sp.editions[id];
-    if (sp && sp.titles && sp.titles[id]) btn.title = sp.titles[id];
-  });
-}
-
-function setStoryEdition(edId, { persist = true } = {}) {
-  const next = STORY_EDITIONS[edId] ? edId : '3m';
-  state.storyEdition = next;
-  if (persist) {
-    try {
-      window.localStorage.setItem('dna_sim_edition', next);
-    } catch (_) {}
-  }
-  syncPaceButtons();
-  state.lastCaptionTag = null;
-  state.lastCaption = '';
-  updateCaptionAndScrubber();
-  return state.storyEdition;
+  return (scLoc && scLoc.beats) || [];
 }
 
 let eqCache = { chapterId: '', v1: null, v2: null, v3: null, stateEl: null, lastKey: '' };
@@ -563,9 +514,6 @@ function buildMomentUrl() {
       (sceneNum === 6 && state.handoffId === 'fold-drag')
     ) {
       next.searchParams.set('hand', '1');
-    }
-    if (state.storyEdition && state.storyEdition !== '3m') {
-      next.searchParams.set('pace', state.storyEdition);
     }
   }
   if (state.lang === 'zh-TW') {
@@ -899,7 +847,6 @@ function applyLanguage(nextLang, { persist = true } = {}) {
   setTextById('hero-heading', PAGE_ROLE === 'lab' ? (d.labHeroTitle || d.heroTitle) : d.heroTitle);
   setTextById('hero-sub', PAGE_ROLE === 'lab' ? (d.labHeroSub || d.heroSub) : d.heroSub);
   syncCrossPageLinks();
-  syncPaceButtons();
 
   chapterBtns.forEach((btn, i) => {
     const lbl = btn.querySelector('.tab-label');
@@ -1911,7 +1858,7 @@ function enterStoryScene(nextSceneIdx, instant = false, { autoAdvance = false } 
     return;
   }
 
-  const autoHoldMs = state.storyEdition === '7m' ? 1850 : state.storyEdition === '5m' ? 1650 : 1450;
+  const autoHoldMs = 1500;
   const veilMeta = !instant && scLoc
     ? {
         kicker: (d.actTitles && d.actTitles[sc.actIdx]) || scLoc.act,
@@ -1956,6 +1903,10 @@ function updateCaptionAndScrubber() {
         activeCap = beats[i].text;
       }
     }
+    if (state.storySceneIdx === 7 && state.compareBefore && d.compare) {
+      activeTag = d.compare.beforeTag || activeTag;
+      activeCap = d.compare.beforeText || activeCap;
+    }
     stepLabel = `${scLoc.act} · ${state.storySceneIdx + 1}/${STORY_SCENES.length}`;
     syncStoryStepper();
   } else if (ch.id === 'supercoil') {
@@ -1983,18 +1934,20 @@ function updateCaptionAndScrubber() {
       activeCap = chCaps[0];
     }
   } else if (ch.id === 'translate') {
+    const capAt = ch.captionAt || [];
     if (hasEarlyStopCodon() && state.progress >= 0.42) {
       activeCap = d.foldStopCaption;
     } else if (sim.folder.stickyPatch && state.progress >= 0.65) {
       activeCap = chCaps[2];
-    } else if (state.progress >= ch.captions[1].at) {
+    } else if (state.progress >= (capAt[1] ?? 0.38)) {
       activeCap = chCaps[1];
     } else {
       activeCap = chCaps[0];
     }
   } else {
-    for (let i = 0; i < ch.captions.length; i++) {
-      if (state.progress >= ch.captions[i].at) activeCap = chCaps[i];
+    const capAt = ch.captionAt || [];
+    for (let i = 0; i < capAt.length; i++) {
+      if (state.progress >= capAt[i]) activeCap = chCaps[i];
     }
   }
 
@@ -3052,12 +3005,6 @@ if (focusTryBtn) {
   focusTryBtn.addEventListener('click', injectPresetMutation);
 }
 
-paceBtns.forEach((btn) => {
-  btn.addEventListener('click', () => {
-    setStoryEdition(btn.dataset.storyEdition, { persist: true });
-  });
-});
-
 if (resetSeqBtn) {
   resetSeqBtn.addEventListener('click', () => {
     state.codingSeq = SEQUENCE_PRESETS[state.presetId].coding;
@@ -3128,7 +3075,7 @@ function evalScene3Temp(ph) {
   return 48;
 }
 
-// ── 3-Act Guided Visual Story Choreography (8 Scenes · 3m / 5m / 7m Editions) ──
+// ── 3-Act Guided Visual Story Choreography (8 Scenes) ──
 function stepStoryMode(dt) {
   if (state.transitionTimer) return;
   if (state.beatWaiting) return;
@@ -3168,9 +3115,8 @@ function stepStoryMode(dt) {
 
   const sc = STORY_SCENES[state.storySceneIdx];
   const ch = CHAPTERS[sc.chapterIdx];
-  const ed = STORY_EDITIONS[state.storyEdition] || STORY_EDITIONS['3m'];
   const prevPhase = state.tourPhase;
-  state.tourPhase += (dt * state.speed) / (sc.durationSec * ed.durationScale);
+  state.tourPhase += (dt * state.speed) / (sc.durationSec * STORY_DURATION_SCALE);
 
   if (state.uiMode === 'story' && state.handoffsEnabled && !state.autoPlayOnly) {
     if (state.storySceneIdx === 1 && state.tourPhase >= 0.34 && !state.handoffDone.has('pack-pluck')) {
@@ -3648,9 +3594,6 @@ window.__DNA_APP__ = {
     applyLanguage(lang, { persist: false });
     return state.lang;
   },
-  setStoryEdition(edId) {
-    return setStoryEdition(edId, { persist: false });
-  },
   triggerStoryTransition(sceneIdx, autoAdvance = false) {
     enterStoryScene(sceneIdx, false, { autoAdvance });
     return this.getInfo();
@@ -4037,7 +3980,6 @@ window.__DNA_APP__ = {
     return {
       pageRole: PAGE_ROLE,
       lang: state.lang,
-      storyEdition: state.storyEdition,
       sceneCount: STORY_SCENES.length,
       activeBeatCount: getActiveStoryBeats(state.storySceneIdx).length,
       veilVisible: Boolean(stageVeil && stageVeil.classList.contains('is-fading')),
