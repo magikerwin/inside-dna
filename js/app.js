@@ -18,11 +18,11 @@ import {
   STORY_SCENES,
   analyzeMutations,
   translateCodingSequence,
-} from './biology.js?v=30';
-import { MolecularRenderer } from './gl-renderer.js?v=30';
-import { DnaSimulation } from './dna-sim.js?v=30';
-import { MolecularSoundscape } from './soundscape.js?v=30';
-import { detectInitialLang, getLangDict, persistLang } from './i18n.js?v=30';
+} from './biology.js?v=31';
+import { MolecularRenderer } from './gl-renderer.js?v=31';
+import { DnaSimulation } from './dna-sim.js?v=31';
+import { MolecularSoundscape } from './soundscape.js?v=31';
+import { detectInitialLang, getLangDict, persistLang } from './i18n.js?v=31';
 
 const PAGE_ROLE = document.body.dataset.page === 'lab' ? 'lab' : 'story';
 const STORY_DURATION_SCALE = 1.8;
@@ -349,10 +349,10 @@ function syncCrossPageLinks() {
   document.querySelectorAll('[data-nav-target]').forEach((el) => {
     const target = el.dataset.navTarget;
     if (target === 'lab') {
-      el.setAttribute('href', `lab.html?v=30${langQ}`);
+      el.setAttribute('href', `lab.html?v=31${langQ}`);
       if (el.dataset.navLabel === 'short' && d.navOpenLab) el.textContent = d.navOpenLab;
     } else if (target === 'story') {
-      el.setAttribute('href', `index.html?v=30${langQ}`);
+      el.setAttribute('href', `index.html?v=31${langQ}`);
       if (el.dataset.navLabel === 'short' && d.navBackStory) el.textContent = d.navBackStory;
     }
   });
@@ -489,7 +489,7 @@ let shareResetTimer = 0;
 
 function buildMomentUrl() {
   const url = new URL(window.location.href);
-  const currentV = url.searchParams.get('v') || '30';
+  const currentV = url.searchParams.get('v') || '31';
   const next = new URL(`${url.origin}${url.pathname}`);
   next.searchParams.set('v', currentV);
 

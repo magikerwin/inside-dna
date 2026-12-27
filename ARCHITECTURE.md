@@ -102,7 +102,7 @@ Zero `.mp3` or `.wav` files are shipped. `MolecularSoundscape` synthesizes all s
   - `?autoplay=1`: continuous hands-free cinema playback without hand-off pauses (ideal for screen capture).
   - `?record=1`: distraction-free vertical 9:16 capture frame for mobile short-video clips (defaults to autoplay unless `hand=1` is passed).
   - `?lang=en|zh-TW`: switch English / Traditional Chinese.
-- **Sandbox (`lab.html`):**
+- **Lab (`lab.html`):**
   - `?mode=supercoil|melt|replicate|transcribe|fold|crispr`: open directly in a biophysical mode.
   - `?exp=sickle|tata|stop|crispr`: launch a 1-tap curated experiment immediately.
   - `?lang=en|zh-TW`: persist language automatically across `index.html ↔ lab.html`.

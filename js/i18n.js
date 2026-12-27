@@ -1,6 +1,6 @@
 /**
  * i18n.js — Bilingual localization (English default & Taiwanese Traditional Chinese 繁體中文)
- * for DNA-SIM: 8-scene guided Story, Act interstitials, minimalist Lab sandbox,
+ * for DNA-SIM: 8-scene guided Story, Act interstitials, minimalist DNA Lab,
  * 3D landmark pins, telemetry, and Deep-Dive engineering drawer.
  */
 
@@ -33,14 +33,14 @@ export function persistLang(lang) {
 export const TRANSLATIONS = {
   en: {
     docTitle: 'Inside DNA: Playable 3D Molecular Documentary · Kerwin Studio',
-    labDocTitle: 'Inside DNA Lab: Interactive 3D DNA Sandbox · Kerwin Studio',
+    labDocTitle: 'Inside DNA Lab: Interactive 3D Biophysical Lab · Kerwin Studio',
     langToggleLabel: '繁中',
     langToggleTitle: '切換為繁體中文',
     navBackStory: '← Story',
-    navOpenLab: 'Sandbox ↗',
+    navOpenLab: 'Lab ↗',
     heroTitle: 'Inside DNA',
     heroSub: 'Watch 1 DNA typo warp a protein, and CRISPR cure it in 3D.',
-    labHeroTitle: 'DNA Sandbox',
+    labHeroTitle: 'DNA Lab',
     labHeroSub: 'Twist, heat, pluck, or mutate 36 DNA bases live in 3D.',
     actTitles: [
       'ACT I · THE BLUEPRINT',
@@ -484,14 +484,14 @@ export const TRANSLATIONS = {
 
   'zh-TW': {
     docTitle: '走進 DNA：互動 3D 分子紀錄片 · Kerwin Studio',
-    labDocTitle: '走進 DNA 實驗沙盒：互動 3D DNA 實驗台 · Kerwin Studio',
+    labDocTitle: '走進 DNA 實驗室：互動 3D DNA 實驗台 · Kerwin Studio',
     langToggleLabel: 'EN',
     langToggleTitle: 'Switch to English',
     navBackStory: '← 看故事',
-    navOpenLab: '互動沙盒 ↗',
+    navOpenLab: '實驗室 ↗',
     heroTitle: '走進 DNA',
     heroSub: '看 1 個 DNA 錯字如何讓蛋白變形，並由 CRISPR 即時修復。',
-    labHeroTitle: 'DNA 互動沙盒',
+    labHeroTitle: 'DNA 實驗室',
     labHeroSub: '自由扭轉、加熱、撥動或改寫 36 個 DNA 鹼基，即時觀察 3D 反應。',
     actTitles: [
       '第一幕 · 認識生命藍圖',
