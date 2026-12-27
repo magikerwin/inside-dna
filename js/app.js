@@ -18,11 +18,11 @@ import {
   STORY_SCENES,
   analyzeMutations,
   translateCodingSequence,
-} from './biology.js?v=29';
-import { MolecularRenderer } from './gl-renderer.js?v=29';
-import { DnaSimulation } from './dna-sim.js?v=29';
-import { MolecularSoundscape } from './soundscape.js?v=29';
-import { detectInitialLang, getLangDict, persistLang } from './i18n.js?v=29';
+} from './biology.js?v=30';
+import { MolecularRenderer } from './gl-renderer.js?v=30';
+import { DnaSimulation } from './dna-sim.js?v=30';
+import { MolecularSoundscape } from './soundscape.js?v=30';
+import { detectInitialLang, getLangDict, persistLang } from './i18n.js?v=30';
 
 const PAGE_ROLE = document.body.dataset.page === 'lab' ? 'lab' : 'story';
 const STORY_DURATION_SCALE = 1.8;
@@ -55,7 +55,6 @@ const handoffCta = document.getElementById('handoff-cta');
 const handoffProgress = document.getElementById('handoff-progress');
 const handoffLabel = document.getElementById('handoff-label');
 const handoffSkip = document.getElementById('handoff-skip');
-const gestureHint = document.getElementById('gesture-hint');
 const fpsLabel = document.getElementById('fps-readout');
 const modeLabel = document.getElementById('engine-readout');
 
@@ -65,7 +64,6 @@ const langToggleBtn = document.getElementById('lang-toggle-btn');
 // HUD elements + Persistent 3-Node Live Chain Tracker (Story mode)
 const hudKicker = document.getElementById('hud-kicker');
 const hudTitle = document.getElementById('hud-title');
-const hudDetail = document.getElementById('hud-detail');
 const chainTracker = document.getElementById('chain-tracker');
 const chainDna = document.getElementById('chain-dna');
 const chainMrna = document.getElementById('chain-mrna');
@@ -73,7 +71,6 @@ const chainProt = document.getElementById('chain-prot');
 const captionLine = document.getElementById('caption-line');
 const captionTag = document.getElementById('caption-tag');
 const captionText = document.getElementById('caption-text');
-const captionStep = document.getElementById('caption-step');
 const bpInspector = document.getElementById('bp-inspector');
 
 // Tools
@@ -287,7 +284,6 @@ const state = {
   userOrbited: false,
   macroBypass: false,
   lastFocusY: 0.0,
-  gestureHintHidden: false,
 
   cssW: 800,
   cssH: 450,
@@ -298,9 +294,7 @@ const state = {
 
   lastCaptionTag: null,
   lastCaption: '',
-  lastStepLabel: '',
   lastChainKey: '',
-  lastDetail: '',
   lastActiveCodon: -1,
   lastPct: -1,
   lastSoundBp: -1,
@@ -355,10 +349,10 @@ function syncCrossPageLinks() {
   document.querySelectorAll('[data-nav-target]').forEach((el) => {
     const target = el.dataset.navTarget;
     if (target === 'lab') {
-      el.setAttribute('href', `lab.html?v=29${langQ}`);
+      el.setAttribute('href', `lab.html?v=30${langQ}`);
       if (el.dataset.navLabel === 'short' && d.navOpenLab) el.textContent = d.navOpenLab;
     } else if (target === 'story') {
-      el.setAttribute('href', `index.html?v=29${langQ}`);
+      el.setAttribute('href', `index.html?v=30${langQ}`);
       if (el.dataset.navLabel === 'short' && d.navBackStory) el.textContent = d.navBackStory;
     }
   });
@@ -495,7 +489,7 @@ let shareResetTimer = 0;
 
 function buildMomentUrl() {
   const url = new URL(window.location.href);
-  const currentV = url.searchParams.get('v') || '29';
+  const currentV = url.searchParams.get('v') || '30';
   const next = new URL(`${url.origin}${url.pathname}`);
   next.searchParams.set('v', currentV);
 
@@ -858,7 +852,6 @@ function applyLanguage(nextLang, { persist = true } = {}) {
   syncShareButton(false);
   syncSoundButton();
   if (resetCamBtn) resetCamBtn.textContent = d.tools.reset;
-  if (gestureHint) gestureHint.textContent = d.gestureHint;
   syncHandoffUI();
   syncCompareFlipUI();
   if (d.crisprSteps) {
@@ -923,7 +916,6 @@ function applyLanguage(nextLang, { persist = true } = {}) {
 
   state.lastCaptionTag = null;
   state.lastCaption = '';
-  state.lastStepLabel = '';
   state.lastChainKey = '';
   updateChainTracker();
   updateCaptionAndScrubber();
@@ -1016,12 +1008,6 @@ function syncTourButtons() {
   }
 }
 
-function hideGestureHint() {
-  if (state.gestureHintHidden || !gestureHint) return;
-  state.gestureHintHidden = true;
-  gestureHint.classList.add('is-hidden');
-}
-
 function syncStoryStepper() {
   if (!stepDots.length) return;
   const pct = Math.round(clamp(state.tourPhase, 0, 1) * 100);
@@ -1051,13 +1037,6 @@ function renderStoryHeader(sceneIdx) {
   const scLoc = t().storyScenes[idx];
   if (!scLoc) return;
   if (hudTitle) hudTitle.textContent = scLoc.title;
-  if (hudKicker && Array.isArray(scLoc.tokens)) {
-    hudKicker.textContent = '';
-    for (let i = 0; i < scLoc.tokens.length; i++) {
-      const tk = scLoc.tokens[i];
-      hudKicker.appendChild(makeEqTok(tk.cls, tk.text));
-    }
-  }
   eqCache.chapterId = '';
   eqCache.lastKey = '';
 }
@@ -1086,7 +1065,6 @@ function setUiMode(mode, { keepScene = false, autoPlay = false } = {}) {
     syncDeckPanels();
     state.lastCaptionTag = null;
     state.lastCaption = '';
-    state.lastStepLabel = '';
     updateCaptionAndScrubber();
   }
   resetPinSmoothing();
@@ -1727,7 +1705,6 @@ function applyChapterImmediate(idx, resetProgress = true) {
     buildEquationKicker(ch.id);
     if (hudTitle) hudTitle.textContent = t().chapters[ch.id].title;
   }
-  state.lastStepLabel = '';
   syncDeckPanels();
   state.lastCaptionTag = null;
   state.lastCaption = '';
@@ -1810,7 +1787,6 @@ function applyStorySceneSetup(targetIdx, { preserveDuplex = false } = {}) {
   state.lastPct = -1;
   state.lastCaptionTag = null;
   state.lastCaption = '';
-  state.lastStepLabel = '';
   state.lastChainKey = '';
   resetPinSmoothing();
   if (storyRailFill) {
@@ -1890,7 +1866,6 @@ function updateCaptionAndScrubber() {
   const chCaps = d.chapters[ch.id].captions;
   let activeTag = '';
   let activeCap = chCaps[0];
-  let stepLabel = `${ch.num} / 0${CHAPTERS.length}`;
 
   if (state.autoTour) {
     const scLoc = d.storyScenes[state.storySceneIdx];
@@ -1907,7 +1882,6 @@ function updateCaptionAndScrubber() {
       activeTag = d.compare.beforeTag || activeTag;
       activeCap = d.compare.beforeText || activeCap;
     }
-    stepLabel = `${scLoc.act} · ${state.storySceneIdx + 1}/${STORY_SCENES.length}`;
     syncStoryStepper();
   } else if (ch.id === 'supercoil') {
     if (sim.duplex.breakBp >= 0) {
@@ -1966,10 +1940,6 @@ function updateCaptionAndScrubber() {
         if (captionLine) captionLine.classList.remove('is-swap');
       });
     }
-  }
-  if (stepLabel !== state.lastStepLabel) {
-    if (captionStep) captionStep.textContent = stepLabel;
-    state.lastStepLabel = stepLabel;
   }
 
   const pct = Math.round(state.progress * 100);
@@ -2291,7 +2261,6 @@ canvas.addEventListener('pointermove', (e) => {
   activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY, pointerType: e.pointerType });
 
   if (activePointers.size >= 2 && dragMode === 'pinch') {
-    hideGestureHint();
     const currentSpan = getPinchSpan();
     const ratio = pinchStartSpan / currentSpan;
     state.targetDist = clamp(pinchStartDist * ratio, MIN_CAM_DIST, MAX_CAM_DIST);
@@ -2304,7 +2273,6 @@ canvas.addEventListener('pointermove', (e) => {
   const dy = e.clientY - lastY;
   if (Math.abs(dx) > 2 || Math.abs(dy) > 2) {
     dragMoved = true;
-    hideGestureHint();
   }
   lastX = e.clientX;
   lastY = e.clientY;
@@ -2929,7 +2897,6 @@ if (scrubber) {
   scrubber.addEventListener('input', () => {
     if (state.autoTour) {
       state.autoTour = false;
-      state.lastStepLabel = '';
       syncTourButtons();
     }
     state.progress = Number(scrubber.value) / 1000;
@@ -3474,12 +3441,6 @@ function renderFrame(dt) {
     }
   }
 
-  const detailLine = `${tel.enzyme} · ${tel.detail}`;
-  if (detailLine !== state.lastDetail) {
-    if (hudDetail) hudDetail.textContent = detailLine;
-    state.lastDetail = detailLine;
-  }
-
   if (ch.id === 'supercoil') {
     if (topoTelemetry) topoTelemetry.textContent = `ΔTw ${sim.duplex.deltaTw.toFixed(2)} · Wr ${sim.duplex.writhe.toFixed(2)}`;
   } else if (ch.id === 'melt') {
@@ -3642,7 +3603,6 @@ window.__DNA_APP__ = {
     this.snapCamera();
     state.lastCaptionTag = null;
     state.lastCaption = '';
-    state.lastStepLabel = '';
     updateCaptionAndScrubber();
     renderFrame(0.016);
   },
@@ -3663,7 +3623,6 @@ window.__DNA_APP__ = {
     this.snapCamera();
     state.lastCaptionTag = null;
     state.lastCaption = '';
-    state.lastStepLabel = '';
     updateCaptionAndScrubber();
     renderFrame(0.016);
   },
@@ -3702,7 +3661,6 @@ window.__DNA_APP__ = {
     state.lastPct = -1;
     state.lastCaptionTag = null;
     state.lastCaption = '';
-    state.lastStepLabel = '';
     updateCaptionAndScrubber();
     renderFrame(0.016);
   },
@@ -3793,7 +3751,6 @@ window.__DNA_APP__ = {
     state.lastPct = -1;
     state.lastCaptionTag = null;
     state.lastCaption = '';
-    state.lastStepLabel = '';
     state.lastChainKey = '';
     resetPinSmoothing();
     updateChainTracker();
